@@ -1,6 +1,16 @@
 #include "backend.h"
+#include <QFile>
+#include <QProcess>
 
 static Backend* g_mainWindowInstance = nullptr;
+
+QString Backend::readResourceText(const QString &path) const
+{
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+        return QString();
+    return QString::fromUtf8(file.readAll());
+}
 
 #ifdef ANDROID
 

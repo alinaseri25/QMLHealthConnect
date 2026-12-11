@@ -6,6 +6,7 @@ Item {
 
     // ── Properties قابل تنظیم از بیرون ──
     property var themeManager
+    property var translator
 
     property alias heightSeries:            chartView.heightSeries
     property alias weightSeries:            chartView.weightSeries
@@ -111,7 +112,7 @@ Item {
             max: 200
             tickCount: 5
             labelFormat: "%.1f"
-            titleText: "قد (m)"
+            titleText: root.translator ? root.translator.t("chart.axes.height") : "Height (cm)"
             visible: chartView.heightAxisVisible
 
             color: themeManager.chartHeightColor
@@ -130,7 +131,7 @@ Item {
             max: 50
             tickCount: 5
             labelFormat: "%.1f"
-            titleText: "وزن (kg)"
+            titleText: root.translator ? root.translator.t("chart.axes.weight") : "Weight (kg)"
             visible: chartView.weightAxisVisible
 
             color: themeManager.chartWeightColor
@@ -149,7 +150,7 @@ Item {
             max: 200
             tickCount: 8
             labelFormat: "%.0f"
-            titleText: "فشار خون (mmHg)"
+            titleText: root.translator ? root.translator.t("chart.axes.bp") : "Blood Pressure (mmHg)"
             visible: chartView.bpAxisVisible
 
             color: themeManager.chartBPSystolicColor
@@ -168,7 +169,7 @@ Item {
             max: 40
             tickCount: 5
             labelFormat: "%.0f"
-            titleText: "ضربان قلب (bpm)"
+            titleText: root.translator ? root.translator.t("chart.axes.heartRate") : "Heart Rate (bpm)"
             visible: chartView.heartRateAxisVisible
 
             color: themeManager.chartHeartRateColor
@@ -187,7 +188,7 @@ Item {
             max: 40
             tickCount: 5
             labelFormat: "%.1f"
-            titleText: "قند خون (mg/dL)"
+            titleText: root.translator ? root.translator.t("chart.axes.bloodGlucose") : "Blood Glucose (mg/dL)"
             visible: chartView.bloodGlucoseAxisVisible
 
             color: themeManager.chartBloodGlucoseColor
@@ -206,7 +207,7 @@ Item {
             max: 100.0
             tickCount: 4
             labelFormat: "%.1f"
-            titleText: "اشباع اکسیژن (%)"
+            titleText: root.translator ? root.translator.t("chart.axes.oxygenSaturation") : "Oxygen Saturation (%)"
             visible: chartView.oxygenSaturationAxisVisible
 
             color: themeManager.chartOxygenSaturationColor
@@ -223,7 +224,7 @@ Item {
 
         LineSeries {
             id: spLine1
-            name: "قد"
+            name: root.translator ? root.translator.t("chart.series.height") : "Height"
             useOpenGL: true
             axisX: axisX
             axisY: axisY1
@@ -235,7 +236,7 @@ Item {
 
         LineSeries {
             id: spLine2
-            name: "وزن"
+            name: root.translator ? root.translator.t("chart.series.weight") : "Weight"
             useOpenGL: true
             axisX: axisX
             axisY: axisY2
@@ -247,7 +248,7 @@ Item {
 
         LineSeries {
             id: spLine3
-            name: "فشار سیستولیک"
+            name: root.translator ? root.translator.t("chart.series.bpSystolic") : "Systolic"
             useOpenGL: true
             width: 2
             axisX: axisX
@@ -259,7 +260,7 @@ Item {
 
         LineSeries {
             id: spLine4
-            name: "فشار دیاستولیک"
+            name: root.translator ? root.translator.t("chart.series.bpDiastolic") : "Diastolic"
             useOpenGL: true
             width: 2
             axisX: axisX
@@ -271,7 +272,7 @@ Item {
 
         LineSeries {
             id: spLine5
-            name: "ضربان قلب"
+            name: root.translator ? root.translator.t("chart.series.heartRate") : "Heart Rate"
             useOpenGL: true
             axisX: axisX
             axisY: axisY5
@@ -283,7 +284,7 @@ Item {
 
         LineSeries {
             id: spLine6
-            name: "قند خون"
+            name: root.translator ? root.translator.t("chart.series.bloodGlucose") : "Blood Glucose"
             useOpenGL: true
             axisX: axisX
             axisY: axisY6
@@ -295,7 +296,7 @@ Item {
 
         LineSeries {
             id: spLine7
-            name: "اشباع اکسیژن"
+            name: root.translator ? root.translator.t("chart.series.oxygenSaturation") : "Oxygen Saturation"
             useOpenGL: true
             axisX: axisX
             axisY: axisY7
@@ -319,13 +320,13 @@ Item {
             var threshold = (axisX.max.getTime() - axisX.min.getTime()) * 0.05
 
             var seriesList = [
-                { series: spLine1, unit: "m",     name: "قد" },
-                { series: spLine2, unit: "kg",    name: "وزن" },
-                { series: spLine3, unit: "mmHg",  name: "فشار سیستولیک" },
-                { series: spLine4, unit: "mmHg",  name: "فشار دیاستولیک" },
-                { series: spLine5, unit: "bpm",   name: "ضربان قلب" },
-                { series: spLine6, unit: "mg/dL", name: "قند خون" },
-                { series: spLine7, unit: "%",     name: "اشباع اکسیژن" }
+                { series: spLine1, unit: root.translator ? root.translator.t("chart.units.height") : "cm", name: root.translator ? root.translator.t("chart.series.height") : "Height" },
+                { series: spLine2, unit: "kg",    name: root.translator ? root.translator.t("chart.series.weight") : "Weight" },
+                { series: spLine3, unit: "mmHg",  name: root.translator ? root.translator.t("chart.series.bpSystolic") : "Systolic" },
+                { series: spLine4, unit: "mmHg",  name: root.translator ? root.translator.t("chart.series.bpDiastolic") : "Diastolic" },
+                { series: spLine5, unit: "bpm",   name: root.translator ? root.translator.t("chart.series.heartRate") : "Heart Rate" },
+                { series: spLine6, unit: "mg/dL", name: root.translator ? root.translator.t("chart.series.bloodGlucose") : "Blood Glucose" },
+                { series: spLine7, unit: "%",     name: root.translator ? root.translator.t("chart.series.oxygenSaturation") : "Oxygen Saturation" }
             ]
 
             for (var i = 0; i < seriesList.length; i++) {

@@ -5,7 +5,7 @@ Rectangle {
 
     // ===== API =====
     function show(msg) {
-        loadingText.text = msg || "در حال پردازش..."
+        loadingText.text = msg || (root.translator ? root.translator.t("loading.processing") : "Processing...")
         root.visible = true
     }
 
@@ -15,6 +15,7 @@ Rectangle {
 
     // ===== Props =====
     required property var themeManager
+    property var translator
 
     anchors.fill: parent
     z: 100
@@ -97,7 +98,7 @@ Rectangle {
 
             Text {
                 id: loadingText
-                text: "در حال پردازش..."
+                text: root.translator ? root.translator.t("loading.processing") : "Processing..."
                 font.pixelSize: 13
                 font.family: "Vazir"
                 color: root.themeManager.primaryTextColor

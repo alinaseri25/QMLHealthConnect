@@ -6,6 +6,7 @@ Popup {
     id: root
 
     required property var themeManager
+    required property var translator
 
     signal confirmed(date selectedDateTime)
     signal cancelled()
@@ -94,7 +95,7 @@ Popup {
         Item { Layout.fillWidth: true; height: root.height * 0.035 }
 
         Text {
-            text: "📅 انتخاب تاریخ و زمان"
+            text: root.translator.t("picker.title")
             color: root.themeManager.primaryTextColor
             font.pixelSize: Math.max(12, root.width * 0.044)
             font.bold: true
@@ -113,7 +114,7 @@ Popup {
             // سال
             ColumnLayout {
                 spacing: 3; Layout.fillWidth: true
-                Text { text: "سال"; color: root.themeManager.secondaryTextColor; font.pixelSize: Math.max(9, root.width * 0.031); Layout.alignment: Qt.AlignHCenter }
+                Text { text: root.translator.t("picker.year"); color: root.themeManager.secondaryTextColor; font.pixelSize: Math.max(9, root.width * 0.031); Layout.alignment: Qt.AlignHCenter }
                 SpinBox {
                     id: yearSpin
                     from: 2000; to: 2100; value: root.selectedYear
@@ -142,7 +143,7 @@ Popup {
             // ماه
             ColumnLayout {
                 spacing: 3; Layout.fillWidth: true
-                Text { text: "ماه"; color: root.themeManager.secondaryTextColor; font.pixelSize: Math.max(9, root.width * 0.031); Layout.alignment: Qt.AlignHCenter }
+                Text { text: root.translator.t("picker.month"); color: root.themeManager.secondaryTextColor; font.pixelSize: Math.max(9, root.width * 0.031); Layout.alignment: Qt.AlignHCenter }
                 SpinBox {
                     id: monthSpin
                     from: 1; to: 12; value: root.selectedMonth
@@ -171,7 +172,7 @@ Popup {
             // روز
             ColumnLayout {
                 spacing: 3; Layout.fillWidth: true
-                Text { text: "روز"; color: root.themeManager.secondaryTextColor; font.pixelSize: Math.max(9, root.width * 0.031); Layout.alignment: Qt.AlignHCenter }
+                Text { text: root.translator.t("picker.day"); color: root.themeManager.secondaryTextColor; font.pixelSize: Math.max(9, root.width * 0.031); Layout.alignment: Qt.AlignHCenter }
                 SpinBox {
                     id: daySpin
                     from: 1; to: root.daysInMonth(root.selectedYear, root.selectedMonth); value: root.selectedDay
@@ -210,7 +211,7 @@ Popup {
             // ساعت
             ColumnLayout {
                 spacing: 3; Layout.fillWidth: true
-                Text { text: "ساعت"; color: root.themeManager.secondaryTextColor; font.pixelSize: Math.max(9, root.width * 0.031); Layout.alignment: Qt.AlignHCenter }
+                Text { text: root.translator.t("picker.hour"); color: root.themeManager.secondaryTextColor; font.pixelSize: Math.max(9, root.width * 0.031); Layout.alignment: Qt.AlignHCenter }
                 SpinBox {
                     id: hourSpin
                     from: 0; to: 23; value: root.selectedHour
@@ -242,7 +243,7 @@ Popup {
             // دقیقه
             ColumnLayout {
                 spacing: 3; Layout.fillWidth: true
-                Text { text: "دقیقه"; color: root.themeManager.secondaryTextColor; font.pixelSize: Math.max(9, root.width * 0.031); Layout.alignment: Qt.AlignHCenter }
+                Text { text: root.translator.t("picker.minute"); color: root.themeManager.secondaryTextColor; font.pixelSize: Math.max(9, root.width * 0.031); Layout.alignment: Qt.AlignHCenter }
                 SpinBox {
                     id: minuteSpin
                     from: 0; to: 59; value: root.selectedMinute
@@ -274,7 +275,7 @@ Popup {
             // ثانیه
             ColumnLayout {
                 spacing: 3; Layout.fillWidth: true
-                Text { text: "ثانیه"; color: root.themeManager.secondaryTextColor; font.pixelSize: Math.max(9, root.width * 0.031); Layout.alignment: Qt.AlignHCenter }
+                Text { text: root.translator.t("picker.second"); color: root.themeManager.secondaryTextColor; font.pixelSize: Math.max(9, root.width * 0.031); Layout.alignment: Qt.AlignHCenter }
                 SpinBox {
                     id: secondSpin
                     from: 0; to: 59; value: root.selectedSecond
@@ -379,7 +380,7 @@ Popup {
                     : (root.themeManager.isDarkMode ? "#FF3a3a3a" : "#FFe0e0e0")
                 Behavior on color { ColorAnimation { duration: 120 } }
                 border.color: root.themeManager.panelBorderColor; border.width: 1
-                Text { anchors.centerIn: parent; text: "انصراف"; color: root.themeManager.primaryTextColor; font.pixelSize: Math.max(12, root.width * 0.04) }
+                Text { anchors.centerIn: parent; text: root.translator.t("picker.cancel"); color: root.themeManager.primaryTextColor; font.pixelSize: Math.max(12, root.width * 0.04) }
                 MouseArea { id: cancelMa; anchors.fill: parent; onClicked: { root.cancelled(); root.close() } }
             }
 
@@ -389,7 +390,7 @@ Popup {
                 radius: 10
                 color: confirmMa.pressed ? root.themeManager.accentPressed : root.themeManager.accentColor
                 Behavior on color { ColorAnimation { duration: 120 } }
-                Text { anchors.centerIn: parent; text: "تأیید"; color: "#ffffff"; font.pixelSize: Math.max(12, root.width * 0.04); font.bold: true }
+                Text { anchors.centerIn: parent; text: root.translator.t("picker.confirm"); color: "#ffffff"; font.pixelSize: Math.max(12, root.width * 0.04); font.bold: true }
                 MouseArea { id: confirmMa; anchors.fill: parent; onClicked: { root.confirmed(root.toDateTime()); root.close() } }
             }
         }

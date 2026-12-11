@@ -8,6 +8,7 @@ Rectangle {
 
     // ✅ FIX: استفاده از required برای اطمینان از ارسال themeManager
     required property var themeManager
+    required property var translator
 
     // ── Properties عمومی ──
     property bool  periodActive:        false
@@ -61,6 +62,18 @@ Rectangle {
 
     function getFromDate() { return parseDateTime(fromLabel.text) }
     function getToDate()   { return parseDateTime(toLabel.text)   }
+
+    // مدل سطوح خونریزی با برچسب‌های ترجمه‌شده
+    function flowLevelModel() {
+        return [
+            { label: root.translator.t("input.menstruation.light"),  level: 1,
+              activeBack: "#F8BBD0", activeBorder: "#F48FB1", activeText: "#880E4F" },
+            { label: root.translator.t("input.menstruation.medium"), level: 2,
+              activeBack: "#F48FB1", activeBorder: "#E91E8C", activeText: "#880E4F" },
+            { label: root.translator.t("input.menstruation.heavy"),  level: 3,
+              activeBack: "#E91E63", activeBorder: "#C2185B", activeText: "#FFFFFF" }
+        ]
+    }
 
     // Properties برای نمایش وضعیت
     property alias heightStatusText: heightStatus.text
@@ -121,7 +134,7 @@ Rectangle {
                 spacing: 8
 
                 Text {
-                    text: "📆 بازه زمانی نمایش"
+                    text: root.translator.t("input.range.title")
                     font.pixelSize: 16
                     font.bold: true
                     color: root.themeManager.primaryTextColor
@@ -130,7 +143,7 @@ Rectangle {
 
                 // ─── از ───
                 Text {
-                    text: "از:"
+                    text: root.translator.t("input.range.from")
                     font.pixelSize: 12
                     color: root.themeManager.secondaryTextColor
                     Behavior on color { ColorAnimation { duration: 300 } }
@@ -193,7 +206,7 @@ Rectangle {
 
                 // ─── تا ───
                 Text {
-                    text: "تا:"
+                    text: root.translator.t("input.range.to")
                     font.pixelSize: 12
                     color: root.themeManager.secondaryTextColor
                     Behavior on color { ColorAnimation { duration: 300 } }
@@ -266,7 +279,7 @@ Rectangle {
                 spacing: 10
 
                 Text {
-                    text: "⚖️ وزن (کیلوگرم)"
+                    text: root.translator.t("input.weight.title")
                     font.pixelSize: 16
                     font.bold: true
                     color: root.themeManager.primaryTextColor
@@ -277,7 +290,7 @@ Rectangle {
                 TextField {
                     id: weightInput
                     width: parent.width
-                    placeholderText: "مثال: 70.5"
+                    placeholderText: root.translator.t("input.weight.placeholder")
                     placeholderTextColor: root.themeManager.inputPlaceholderColor
 
                     background: Rectangle {
@@ -298,7 +311,7 @@ Rectangle {
 
                 CButton {
                     id: weightRegister
-                    text: "ثبت وزن"
+                    text: root.translator.t("input.weight.button")
                     width: parent.width
                     height: 40
                     themeManager: root.themeManager  // ✅ ارسال theme به دکمه
@@ -308,7 +321,7 @@ Rectangle {
                         if (!isNaN(value) && value > 0) {
                             root.weightSubmitted(value)
                         } else {
-                            weightStatus.text = "❌ مقدار نامعتبر"
+                            weightStatus.text = root.translator.t("input.invalid")
                             weightStatus.color = "red"
                         }
                         weightInput.text = ""
@@ -335,7 +348,7 @@ Rectangle {
                 spacing: 10
 
                 Text {
-                    text: "💉 فشار خون (mmHg)"
+                    text: root.translator.t("input.bp.title")
                     font.pixelSize: 16
                     font.bold: true
                     color: root.themeManager.primaryTextColor
@@ -350,7 +363,7 @@ Rectangle {
                     TextField {
                         id: diastolicInput
                         width: (parent.width - 10) / 2
-                        placeholderText: "دیاستولیک (80)"
+                        placeholderText: root.translator.t("input.bp.diastolicPlaceholder")
                         placeholderTextColor: root.themeManager.inputPlaceholderColor
 
                         background: Rectangle {
@@ -372,7 +385,7 @@ Rectangle {
                     TextField {
                         id: systolicInput
                         width: (parent.width - 10) / 2
-                        placeholderText: "سیستولیک (120)"
+                        placeholderText: root.translator.t("input.bp.systolicPlaceholder")
                         placeholderTextColor: root.themeManager.inputPlaceholderColor
 
                         background: Rectangle {
@@ -394,7 +407,7 @@ Rectangle {
 
                 CButton {
                     id: persureRegister
-                    text: "ثبت فشار خون"
+                    text: root.translator.t("input.bp.button")
                     width: parent.width
                     height: 40
                     themeManager: root.themeManager  // ✅ ارسال theme به دکمه
@@ -406,7 +419,7 @@ Rectangle {
                         if (!isNaN(sys) && !isNaN(dia) && sys > 0 && dia > 0) {
                             root.bloodPressureSubmitted(sys, dia)
                         } else {
-                            bpStatus.text = "❌ مقادیر نامعتبر"
+                            bpStatus.text = root.translator.t("input.bp.invalid")
                             bpStatus.color = "red"
                         }
                         systolicInput.text = ""
@@ -435,12 +448,12 @@ Rectangle {
                 // ── هدر بخش ──
                 Text {
                     width: parent.width
-                    text: "🩸 قاعدگی"
+                    text: root.translator.t("input.menstruation.title")
                     font.pixelSize: 15
                     font.bold: true
                     font.family: "Vazir"
                     color: root.themeManager.primaryTextColor
-                    horizontalAlignment: Text.AlignRight
+                    horizontalAlignment: Text.AlignLeft
                     Behavior on color { ColorAnimation { duration: 300 } }
                 }
 
@@ -457,8 +470,8 @@ Rectangle {
                     Text {
                         anchors.centerIn: parent
                         text: root.periodActive
-                              ? "● دوره فعال است"
-                              : "○ دوره‌ای فعال نیست"
+                              ? root.translator.t("input.menstruation.active")
+                              : root.translator.t("input.menstruation.inactive")
                         font.pixelSize: 13
                         font.family: "Vazir"
                         color: root.periodActive
@@ -471,28 +484,20 @@ Rectangle {
                 // ── انتخاب سطح خونریزی ──
                 Text {
                     width: parent.width
-                    text: "شدت خونریزی:"
+                    text: root.translator.t("input.menstruation.flowLabel")
                     font.pixelSize: 13
                     font.family: "Vazir"
                     color: root.themeManager.secondaryTextColor
-                    horizontalAlignment: Text.AlignRight
+                    horizontalAlignment: Text.AlignLeft
                     Behavior on color { ColorAnimation { duration: 300 } }
                 }
 
                 Row {
                     width: parent.width
                     spacing: 8
-                    layoutDirection: Qt.RightToLeft
 
                     Repeater {
-                        model: [
-                            { label: "سبک",   level: 1,
-                              activeBack: "#F8BBD0", activeBorder: "#F48FB1", activeText: "#880E4F" },
-                            { label: "متوسط", level: 2,
-                              activeBack: "#F48FB1", activeBorder: "#E91E8C", activeText: "#880E4F" },
-                            { label: "سنگین", level: 3,
-                              activeBack: "#E91E63", activeBorder: "#C2185B", activeText: "#FFFFFF" }
-                        ]
+                        model: root.flowLevelModel()
 
                         delegate: Rectangle {
                             width: (parent.width - 16) / 3
@@ -533,7 +538,7 @@ Rectangle {
                 CButton {
                     width: parent.width
                     height: 42
-                    text: "ثبت خونریزی 🩸"
+                    text: root.translator.t("input.menstruation.submit")
                     themeManager: root.themeManager
                     textColor: "white"
                     enabled: root.selectedFlowLevel >= 1
@@ -571,11 +576,11 @@ Rectangle {
                     width: parent.width
                     height: root.periodActive ? implicitHeight : 0
                     visible: root.periodActive
-                    text: "تاریخ پایان دوره:"
+                    text: root.translator.t("input.menstruation.endDateLabel")
                     font.pixelSize: 13
                     font.family: "Vazir"
                     color: root.themeManager.secondaryTextColor
-                    horizontalAlignment: Text.AlignRight
+                    horizontalAlignment: Text.AlignLeft
                     Behavior on color { ColorAnimation { duration: 300 } }
                 }
 
@@ -590,7 +595,7 @@ Rectangle {
                     CButton {
                         width: parent.width
                         height: 42
-                        text: "⏹ پایان دوره"
+                        text: root.translator.t("input.menstruation.endPeriod")
                         themeManager: root.themeManager
                         textColor: "white"
                         onClicked: {
@@ -619,7 +624,7 @@ Rectangle {
                 spacing: 10
 
                 Text {
-                    text: "🩸 قند خون (mg/dL)"
+                    text: root.translator.t("input.glucose.title")
                     font.pixelSize: 16
                     font.bold: true
                     color: root.themeManager.primaryTextColor
@@ -629,7 +634,7 @@ Rectangle {
                 TextField {
                     id: bloodGlucoseInput
                     width: parent.width
-                    placeholderText: "مثال: 95"
+                    placeholderText: root.translator.t("input.glucose.placeholder")
                     placeholderTextColor: root.themeManager.inputPlaceholderColor
 
                     background: Rectangle {
@@ -648,7 +653,7 @@ Rectangle {
 
                 // نوع نمونه
                 Text {
-                    text: "نوع نمونه:"
+                    text: root.translator.t("input.glucose.specimenLabel")
                     font.pixelSize: 14
                     color: root.themeManager.secondaryTextColor
                     Behavior on color { ColorAnimation { duration: 300 } }
@@ -657,16 +662,7 @@ Rectangle {
                 ComboBox {
                     id: specimenSourceCombo
                     width: parent.width
-                    model: [
-                        "خون مویرگی (انگشت)",
-                        "خون وریدی",
-                        "خون شریانی",
-                        "پلاسمای مویرگی",
-                        "پلاسمای وریدی",
-                        "سرم",
-                        "اشک",
-                        "مایع بینابینی"
-                    ]
+                    model: root.translator.list("input.glucose.specimens")
 
                     // مقدار پیش‌فرض
                     currentIndex: 0
@@ -685,7 +681,8 @@ Rectangle {
                         font.pixelSize: 14
                         color: root.themeManager.primaryTextColor
                         verticalAlignment: Text.AlignVCenter
-                        rightPadding: 30
+                        leftPadding: root.translator.isRtl ? 30 : 0
+                        rightPadding: root.translator.isRtl ? 0 : 30
                         Behavior on color { ColorAnimation { duration: 300 } }
                     }
 
@@ -694,7 +691,7 @@ Rectangle {
 
                 // نوع وعده غذایی
                 Text {
-                    text: "نوع وعده:"
+                    text: root.translator.t("input.glucose.mealLabel")
                     font.pixelSize: 14
                     color: root.themeManager.secondaryTextColor
                     Behavior on color { ColorAnimation { duration: 300 } }
@@ -703,13 +700,7 @@ Rectangle {
                 ComboBox {
                     id: mealTypeCombo
                     width: parent.width
-                    model: [
-                        "نامشخص",
-                        "صبحانه",
-                        "ناهار",
-                        "شام",
-                        "میان‌وعده"
-                    ]
+                    model: root.translator.list("input.glucose.meals")
 
                     currentIndex: 0
 
@@ -727,7 +718,8 @@ Rectangle {
                         font.pixelSize: 14
                         color: root.themeManager.primaryTextColor
                         verticalAlignment: Text.AlignVCenter
-                        rightPadding: 30
+                        leftPadding: root.translator.isRtl ? 30 : 0
+                        rightPadding: root.translator.isRtl ? 0 : 30
                         Behavior on color { ColorAnimation { duration: 300 } }
                     }
 
@@ -736,7 +728,7 @@ Rectangle {
 
                 // زمان‌بندی نسبت به وعده
                 Text {
-                    text: "زمان‌بندی:"
+                    text: root.translator.t("input.glucose.relationLabel")
                     font.pixelSize: 14
                     color: root.themeManager.secondaryTextColor
                     Behavior on color { ColorAnimation { duration: 300 } }
@@ -745,16 +737,7 @@ Rectangle {
                 ComboBox {
                     id: relationToMealCombo
                     width: parent.width
-                    model: [
-                        "عمومی",
-                        "ناشتا",
-                        "قبل از غذا",
-                        "بعد از غذا",
-                        "۳۰ دقیقه بعد از غذا",
-                        "۶۰ دقیقه بعد از غذا",
-                        "۹۰ دقیقه بعد از غذا",
-                        "۱۲۰ دقیقه بعد از غذا"
-                    ]
+                    model: root.translator.list("input.glucose.relations")
 
                     currentIndex: 0
 
@@ -772,7 +755,8 @@ Rectangle {
                         font.pixelSize: 14
                         color: root.themeManager.primaryTextColor
                         verticalAlignment: Text.AlignVCenter
-                        rightPadding: 30
+                        leftPadding: root.translator.isRtl ? 30 : 0
+                        rightPadding: root.translator.isRtl ? 0 : 30
                         Behavior on color { ColorAnimation { duration: 300 } }
                     }
 
@@ -781,7 +765,7 @@ Rectangle {
 
                 CButton {
                     id: bloodGlucoseRegister
-                    text: "ثبت قند خون"
+                    text: root.translator.t("input.glucose.button")
                     width: parent.width
                     height: 40
                     themeManager: root.themeManager
@@ -801,7 +785,7 @@ Rectangle {
                                         relationMap[relationToMealCombo.currentIndex]
                                         )
                         } else {
-                            bloodGlucoseStatus.text = "❌ مقدار نامعتبر (1-600)"
+                            bloodGlucoseStatus.text = root.translator.t("input.glucose.invalid")
                             bloodGlucoseStatus.color = "red"
                         }
                         bloodGlucoseInput.text = ""
@@ -830,7 +814,7 @@ Rectangle {
                 spacing: 10
 
                 Text {
-                    text: "💓 ضربان قلب (BPM)"
+                    text: root.translator.t("input.heart.title")
                     font.pixelSize: 16
                     font.bold: true
                     color: root.themeManager.primaryTextColor
@@ -840,7 +824,7 @@ Rectangle {
                 TextField {
                     id: heartRateInput
                     width: parent.width
-                    placeholderText: "مثال: 75"
+                    placeholderText: root.translator.t("input.heart.placeholder")
                     placeholderTextColor: root.themeManager.inputPlaceholderColor
 
                     background: Rectangle {
@@ -859,7 +843,7 @@ Rectangle {
 
                 CButton {
                     id: heartRateRegister
-                    text: "ثبت ضربان قلب"
+                    text: root.translator.t("input.heart.button")
                     width: parent.width
                     height: 40
                     themeManager: root.themeManager
@@ -869,7 +853,7 @@ Rectangle {
                         if (!isNaN(value) && value > 0 && value < 300) {
                             root.heartRateSubmitted(value)
                         } else {
-                            heartRateStatus.text = "❌ مقدار نامعتبر (1-300)"
+                            heartRateStatus.text = root.translator.t("input.heart.invalid")
                             heartRateStatus.color = "red"
                         }
                         heartRateInput.text = ""
@@ -896,7 +880,7 @@ Rectangle {
                 spacing: 10
 
                 Text {
-                    text: "🫁 اشباع اکسیژن خون (SpO₂ %)"
+                    text: root.translator.t("input.spo2.title")
                     font.pixelSize: 16
                     font.bold: true
                     color: root.themeManager.primaryTextColor
@@ -906,7 +890,7 @@ Rectangle {
                 TextField {
                     id: oxygenSaturationInput
                     width: parent.width
-                    placeholderText: "مثال: 98"
+                    placeholderText: root.translator.t("input.spo2.placeholder")
                     placeholderTextColor: root.themeManager.inputPlaceholderColor
 
                     background: Rectangle {
@@ -930,7 +914,7 @@ Rectangle {
 
                 // راهنما برای محدوده طبیعی
                 Text {
-                    text: "محدوده طبیعی: 95-100%"
+                    text: root.translator.t("input.spo2.normalRange")
                     font.pixelSize: 12
                     color: root.themeManager.secondaryTextColor
                     Behavior on color { ColorAnimation { duration: 300 } }
@@ -938,7 +922,7 @@ Rectangle {
 
                 CButton {
                     id: oxygenSaturationRegister
-                    text: "ثبت اشباع اکسیژن"
+                    text: root.translator.t("input.spo2.button")
                     width: parent.width
                     height: 40
                     themeManager: root.themeManager
@@ -953,14 +937,14 @@ Rectangle {
 
                             // پیام هشدار برای مقادیر غیرطبیعی
                             if (value < 90) {
-                                oxygenSaturationStatus.text = "⚠️ هشدار: مقدار پایین‌تر از حد طبیعی!"
+                                oxygenSaturationStatus.text = root.translator.t("input.spo2.warnLow")
                                 oxygenSaturationStatus.color = "red"
                             } else if (value < 95) {
-                                oxygenSaturationStatus.text = "⚡ توجه: مقدار کمتر از حد مطلوب"
+                                oxygenSaturationStatus.text = root.translator.t("input.spo2.warnMedium")
                                 oxygenSaturationStatus.color = "orange"
                             }
                         } else {
-                            oxygenSaturationStatus.text = "❌ مقدار باید بین 0 تا 100 باشد"
+                            oxygenSaturationStatus.text = root.translator.t("input.spo2.invalid")
                             oxygenSaturationStatus.color = "red"
                         }
                     }
@@ -997,7 +981,7 @@ Rectangle {
                         spacing: 4
 
                         Text {
-                            text: "ℹ️ راهنما:"
+                            text: root.translator.t("input.spo2.helpTitle")
                             font.pixelSize: 11
                             font.bold: true
                             color: root.themeManager.primaryTextColor
@@ -1005,21 +989,21 @@ Rectangle {
                         }
 
                         Text {
-                            text: "• 95-100%: طبیعی"
+                            text: root.translator.t("input.spo2.help1")
                             font.pixelSize: 10
                             color: root.themeManager.secondaryTextColor
                             Behavior on color { ColorAnimation { duration: 300 } }
                         }
 
                         Text {
-                            text: "• 90-95%: نیاز به توجه"
+                            text: root.translator.t("input.spo2.help2")
                             font.pixelSize: 10
                             color: root.themeManager.secondaryTextColor
                             Behavior on color { ColorAnimation { duration: 300 } }
                         }
 
                         Text {
-                            text: "• <90%: مراجعه به پزشک"
+                            text: root.translator.t("input.spo2.help3")
                             font.pixelSize: 10
                             color: root.themeManager.secondaryTextColor
                             Behavior on color { ColorAnimation { duration: 300 } }
@@ -1038,7 +1022,7 @@ Rectangle {
                 spacing: 10
 
                 Text {
-                    text: "📏 قد (متر)"
+                    text: root.translator.t("input.height.title")
                     font.pixelSize: 16
                     font.bold: true
                     color: root.themeManager.primaryTextColor
@@ -1048,7 +1032,7 @@ Rectangle {
                 TextField {
                     id: heightInput
                     width: parent.width
-                    placeholderText: "مثال: 1.75"
+                    placeholderText: root.translator.t("input.height.placeholder")
                     placeholderTextColor: root.themeManager.inputPlaceholderColor
 
                     background: Rectangle {
@@ -1069,7 +1053,7 @@ Rectangle {
 
                 CButton {
                     id: heightRegister
-                    text: "ثبت قد"
+                    text: root.translator.t("input.height.button")
                     width: parent.width
                     height: 40
                     themeManager: root.themeManager  // ✅ ارسال theme به دکمه
@@ -1079,7 +1063,7 @@ Rectangle {
                         if (!isNaN(value) && value > 0) {
                             root.heightSubmitted(value)
                         } else {
-                            heightStatus.text = "❌ مقدار نامعتبر"
+                            heightStatus.text = root.translator.t("input.invalid")
                             heightStatus.color = "red"
                         }
                         heightInput.text = ""

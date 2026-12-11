@@ -1,0 +1,139 @@
+{
+  "app": { "name": "QML Health Connect" },
+  "language": { "label": "زبان", "tooltip": "انتخاب زبان" },
+  "loading": { "processing": "در حال پردازش..." },
+  "export": { "button": "⬇ خروجی", "tooltip": "خروجی داده‌ها به اکسل" },
+  "controls": {
+    "hr": "ضربان",
+    "bg": "قند",
+    "spo2": "SpO₂",
+    "height": "قد",
+    "weight": "وزن",
+    "bpSystolic": "فشار (س)",
+    "bpDiastolic": "فشار (د)",
+    "update": "به‌روزرسانی"
+  },
+  "chart": {
+    "axes": {
+      "height": "قد (cm)",
+      "weight": "وزن (kg)",
+      "bp": "فشار خون (mmHg)",
+      "heartRate": "ضربان قلب (bpm)",
+      "bloodGlucose": "قند خون (mg/dL)",
+      "oxygenSaturation": "اشباع اکسیژن (%)"
+    },
+    "series": {
+      "height": "قد",
+      "weight": "وزن",
+      "bpSystolic": "فشار سیستولیک",
+      "bpDiastolic": "فشار دیاستولیک",
+      "heartRate": "ضربان قلب",
+      "bloodGlucose": "قند خون",
+      "oxygenSaturation": "اشباع اکسیژن"
+    },
+    "units": { "height": "cm" }
+  },
+  "input": {
+    "invalid": "❌ مقدار نامعتبر",
+    "range": { "title": "📆 بازه زمانی نمایش", "from": "از:", "to": "تا:" },
+    "weight": {
+      "title": "⚖️ وزن (کیلوگرم)",
+      "placeholder": "مثال: 70.5",
+      "button": "ثبت وزن"
+    },
+    "bp": {
+      "title": "💉 فشار خون (mmHg)",
+      "diastolicPlaceholder": "دیاستولیک (80)",
+      "systolicPlaceholder": "سیستولیک (120)",
+      "button": "ثبت فشار خون",
+      "invalid": "❌ مقادیر نامعتبر"
+    },
+    "menstruation": {
+      "title": "🩸 قاعدگی",
+      "active": "● دوره فعال است",
+      "inactive": "○ دوره‌ای فعال نیست",
+      "flowLabel": "شدت خونریزی:",
+      "light": "سبک",
+      "medium": "متوسط",
+      "heavy": "سنگین",
+      "submit": "ثبت خونریزی 🩸",
+      "endDateLabel": "تاریخ پایان دوره:",
+      "endPeriod": "⏹ پایان دوره"
+    },
+    "glucose": {
+      "title": "🩸 قند خون (mg/dL)",
+      "placeholder": "مثال: 95",
+      "specimenLabel": "نوع نمونه:",
+      "specimens": [
+        "خون مویرگی (انگشت)",
+        "خون وریدی",
+        "خون شریانی",
+        "پلاسمای مویرگی",
+        "پلاسمای وریدی",
+        "سرم",
+        "اشک",
+        "مایع بینابینی"
+      ],
+      "mealLabel": "نوع وعده:",
+      "meals": ["نامشخص", "صبحانه", "ناهار", "شام", "میان‌وعده"],
+      "relationLabel": "زمان‌بندی:",
+      "relations": [
+        "عمومی",
+        "ناشتا",
+        "قبل از غذا",
+        "بعد از غذا",
+        "۳۰ دقیقه بعد از غذا",
+        "۶۰ دقیقه بعد از غذا",
+        "۹۰ دقیقه بعد از غذا",
+        "۱۲۰ دقیقه بعد از غذا"
+      ],
+      "button": "ثبت قند خون",
+      "invalid": "❌ مقدار نامعتبر (1-600)"
+    },
+    "heart": {
+      "title": "💓 ضربان قلب (BPM)",
+      "placeholder": "مثال: 75",
+      "button": "ثبت ضربان قلب",
+      "invalid": "❌ مقدار نامعتبر (1-300)"
+    },
+    "spo2": {
+      "title": "🫁 اشباع اکسیژن خون (SpO₂ %)",
+      "placeholder": "مثال: 98",
+      "normalRange": "محدوده طبیعی: 95-100%",
+      "button": "ثبت اشباع اکسیژن",
+      "warnLow": "⚠️ هشدار: مقدار پایین‌تر از حد طبیعی!",
+      "warnMedium": "⚡ توجه: مقدار کمتر از حد مطلوب",
+      "invalid": "❌ مقدار باید بین 0 تا 100 باشد",
+      "helpTitle": "ℹ️ راهنما:",
+      "help1": "• 95-100%: طبیعی",
+      "help2": "• 90-95%: نیاز به توجه",
+      "help3": "• <90%: مراجعه به پزشک"
+    },
+    "height": {
+      "title": "📏 قد (متر)",
+      "placeholder": "مثال: 1.75",
+      "button": "ثبت قد"
+    }
+  },
+  "picker": {
+    "title": "📅 انتخاب تاریخ و زمان",
+    "year": "سال",
+    "month": "ماه",
+    "day": "روز",
+    "hour": "ساعت",
+    "minute": "دقیقه",
+    "second": "ثانیه",
+    "cancel": "انصراف",
+    "confirm": "تأیید"
+  },
+  "status": {
+    "ok": "✅ {0}",
+    "error": "❌ {0}",
+    "heightOk": "✅ قد {0} ثبت شد",
+    "weightOk": "✅ وزن {0} ثبت شد",
+    "bpOk": "✅ فشار خون {0} ثبت شد",
+    "heartOk": "✅ ضربان قلب {0} ثبت شد",
+    "glucoseOk": "✅ قند خون {0} ثبت شد",
+    "spo2Ok": "✅ اکسیژن خون {0} ثبت شد"
+  }
+}

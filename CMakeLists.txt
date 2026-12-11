@@ -48,6 +48,12 @@ qt6_add_resources(QMLHealthConnect "qmlchartsgallery"
         Toast.qml
         DateTimePicker.qml
         PeriodTimebar.qml
+        Translator.qml
+        LanguageSelector.qml
+        lang/US-En.lang
+        lang/IR-Fa.lang
+        lang/SA-Ar.lang
+        lang/CN-Zh.lang
         version.txt
 )
 

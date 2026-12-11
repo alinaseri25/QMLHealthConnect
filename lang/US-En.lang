@@ -1,0 +1,139 @@
+{
+  "app": { "name": "QML Health Connect" },
+  "language": { "label": "Language", "tooltip": "Select language" },
+  "loading": { "processing": "Processing..." },
+  "export": { "button": "⬇ Export", "tooltip": "Export data to Excel" },
+  "controls": {
+    "hr": "HR",
+    "bg": "BG",
+    "spo2": "SpO₂",
+    "height": "Height",
+    "weight": "Weight",
+    "bpSystolic": "BP (S)",
+    "bpDiastolic": "BP (D)",
+    "update": "Update"
+  },
+  "chart": {
+    "axes": {
+      "height": "Height (cm)",
+      "weight": "Weight (kg)",
+      "bp": "Blood Pressure (mmHg)",
+      "heartRate": "Heart Rate (bpm)",
+      "bloodGlucose": "Blood Glucose (mg/dL)",
+      "oxygenSaturation": "Oxygen Saturation (%)"
+    },
+    "series": {
+      "height": "Height",
+      "weight": "Weight",
+      "bpSystolic": "Systolic",
+      "bpDiastolic": "Diastolic",
+      "heartRate": "Heart Rate",
+      "bloodGlucose": "Blood Glucose",
+      "oxygenSaturation": "Oxygen Saturation"
+    },
+    "units": { "height": "cm" }
+  },
+  "input": {
+    "invalid": "❌ Invalid value",
+    "range": { "title": "📆 Display time range", "from": "From:", "to": "To:" },
+    "weight": {
+      "title": "⚖️ Weight (kg)",
+      "placeholder": "e.g. 70.5",
+      "button": "Save weight"
+    },
+    "bp": {
+      "title": "💉 Blood pressure (mmHg)",
+      "diastolicPlaceholder": "Diastolic (80)",
+      "systolicPlaceholder": "Systolic (120)",
+      "button": "Save blood pressure",
+      "invalid": "❌ Invalid values"
+    },
+    "menstruation": {
+      "title": "🩸 Menstruation",
+      "active": "● Period is active",
+      "inactive": "○ No active period",
+      "flowLabel": "Flow intensity:",
+      "light": "Light",
+      "medium": "Medium",
+      "heavy": "Heavy",
+      "submit": "Log flow 🩸",
+      "endDateLabel": "Period end date:",
+      "endPeriod": "⏹ End period"
+    },
+    "glucose": {
+      "title": "🩸 Blood glucose (mg/dL)",
+      "placeholder": "e.g. 95",
+      "specimenLabel": "Specimen type:",
+      "specimens": [
+        "Capillary blood (finger)",
+        "Venous blood",
+        "Arterial blood",
+        "Capillary plasma",
+        "Venous plasma",
+        "Serum",
+        "Tears",
+        "Interstitial fluid"
+      ],
+      "mealLabel": "Meal type:",
+      "meals": ["Unknown", "Breakfast", "Lunch", "Dinner", "Snack"],
+      "relationLabel": "Timing:",
+      "relations": [
+        "General",
+        "Fasting",
+        "Before meal",
+        "After meal",
+        "30 min after meal",
+        "60 min after meal",
+        "90 min after meal",
+        "120 min after meal"
+      ],
+      "button": "Save blood glucose",
+      "invalid": "❌ Invalid value (1-600)"
+    },
+    "heart": {
+      "title": "💓 Heart rate (BPM)",
+      "placeholder": "e.g. 75",
+      "button": "Save heart rate",
+      "invalid": "❌ Invalid value (1-300)"
+    },
+    "spo2": {
+      "title": "🫁 Oxygen saturation (SpO₂ %)",
+      "placeholder": "e.g. 98",
+      "normalRange": "Normal range: 95-100%",
+      "button": "Save oxygen saturation",
+      "warnLow": "⚠️ Warning: below normal range!",
+      "warnMedium": "⚡ Note: below optimal level",
+      "invalid": "❌ Value must be between 0 and 100",
+      "helpTitle": "ℹ️ Guide:",
+      "help1": "• 95-100%: Normal",
+      "help2": "• 90-95%: Needs attention",
+      "help3": "• <90%: Consult a doctor"
+    },
+    "height": {
+      "title": "📏 Height (m)",
+      "placeholder": "e.g. 1.75",
+      "button": "Save height"
+    }
+  },
+  "picker": {
+    "title": "📅 Select date and time",
+    "year": "Year",
+    "month": "Month",
+    "day": "Day",
+    "hour": "Hour",
+    "minute": "Minute",
+    "second": "Second",
+    "cancel": "Cancel",
+    "confirm": "Confirm"
+  },
+  "status": {
+    "ok": "✅ {0}",
+    "error": "❌ {0}",
+    "heightOk": "✅ Height {0} saved",
+    "weightOk": "✅ Weight {0} saved",
+    "bpOk": "✅ Blood pressure {0} saved",
+    "heartOk": "✅ Heart rate {0} saved",
+    "glucoseOk": "✅ Blood glucose {0} saved",
+    "spo2Ok": "✅ Oxygen saturation {0} saved"
+  }
+}

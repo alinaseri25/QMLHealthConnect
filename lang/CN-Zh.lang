@@ -1,0 +1,139 @@
+{
+  "app": { "name": "QML Health Connect" },
+  "language": { "label": "语言", "tooltip": "选择语言" },
+  "loading": { "processing": "处理中..." },
+  "export": { "button": "⬇ 导出", "tooltip": "将数据导出为 Excel" },
+  "controls": {
+    "hr": "心率",
+    "bg": "血糖",
+    "spo2": "SpO₂",
+    "height": "身高",
+    "weight": "体重",
+    "bpSystolic": "血压(收)",
+    "bpDiastolic": "血压(舒)",
+    "update": "更新"
+  },
+  "chart": {
+    "axes": {
+      "height": "身高 (cm)",
+      "weight": "体重 (kg)",
+      "bp": "血压 (mmHg)",
+      "heartRate": "心率 (bpm)",
+      "bloodGlucose": "血糖 (mg/dL)",
+      "oxygenSaturation": "血氧饱和度 (%)"
+    },
+    "series": {
+      "height": "身高",
+      "weight": "体重",
+      "bpSystolic": "收缩压",
+      "bpDiastolic": "舒张压",
+      "heartRate": "心率",
+      "bloodGlucose": "血糖",
+      "oxygenSaturation": "血氧饱和度"
+    },
+    "units": { "height": "cm" }
+  },
+  "input": {
+    "invalid": "❌ 数值无效",
+    "range": { "title": "📆 显示时间范围", "from": "从：", "to": "至：" },
+    "weight": {
+      "title": "⚖️ 体重 (公斤)",
+      "placeholder": "例如：70.5",
+      "button": "保存体重"
+    },
+    "bp": {
+      "title": "💉 血压 (mmHg)",
+      "diastolicPlaceholder": "舒张压 (80)",
+      "systolicPlaceholder": "收缩压 (120)",
+      "button": "保存血压",
+      "invalid": "❌ 数值无效"
+    },
+    "menstruation": {
+      "title": "🩸 月经",
+      "active": "● 经期进行中",
+      "inactive": "○ 无进行中的经期",
+      "flowLabel": "出血量：",
+      "light": "少量",
+      "medium": "中等",
+      "heavy": "大量",
+      "submit": "记录出血 🩸",
+      "endDateLabel": "经期结束日期：",
+      "endPeriod": "⏹ 结束经期"
+    },
+    "glucose": {
+      "title": "🩸 血糖 (mg/dL)",
+      "placeholder": "例如：95",
+      "specimenLabel": "样本类型：",
+      "specimens": [
+        "毛细血管血（指尖）",
+        "静脉血",
+        "动脉血",
+        "毛细血管血浆",
+        "静脉血浆",
+        "血清",
+        "泪液",
+        "组织液"
+      ],
+      "mealLabel": "餐次：",
+      "meals": ["未知", "早餐", "午餐", "晚餐", "加餐"],
+      "relationLabel": "时间：",
+      "relations": [
+        "一般",
+        "空腹",
+        "餐前",
+        "餐后",
+        "餐后30分钟",
+        "餐后60分钟",
+        "餐后90分钟",
+        "餐后120分钟"
+      ],
+      "button": "保存血糖",
+      "invalid": "❌ 数值无效 (1-600)"
+    },
+    "heart": {
+      "title": "💓 心率 (BPM)",
+      "placeholder": "例如：75",
+      "button": "保存心率",
+      "invalid": "❌ 数值无效 (1-300)"
+    },
+    "spo2": {
+      "title": "🫁 血氧饱和度 (SpO₂ %)",
+      "placeholder": "例如：98",
+      "normalRange": "正常范围：95-100%",
+      "button": "保存血氧饱和度",
+      "warnLow": "⚠️ 警告：低于正常范围！",
+      "warnMedium": "⚡ 注意：低于理想水平",
+      "invalid": "❌ 数值必须在 0 到 100 之间",
+      "helpTitle": "ℹ️ 指南：",
+      "help1": "• 95-100%：正常",
+      "help2": "• 90-95%：需要注意",
+      "help3": "• <90%：请就医"
+    },
+    "height": {
+      "title": "📏 身高 (米)",
+      "placeholder": "例如：1.75",
+      "button": "保存身高"
+    }
+  },
+  "picker": {
+    "title": "📅 选择日期和时间",
+    "year": "年",
+    "month": "月",
+    "day": "日",
+    "hour": "时",
+    "minute": "分",
+    "second": "秒",
+    "cancel": "取消",
+    "confirm": "确定"
+  },
+  "status": {
+    "ok": "✅ {0}",
+    "error": "❌ {0}",
+    "heightOk": "✅ 已保存身高 {0}",
+    "weightOk": "✅ 已保存体重 {0}",
+    "bpOk": "✅ 已保存血压 {0}",
+    "heartOk": "✅ 已保存心率 {0}",
+    "glucoseOk": "✅ 已保存血糖 {0}",
+    "spo2Ok": "✅ 已保存血氧饱和度 {0}"
+  }
+}

@@ -43,6 +43,9 @@ class Backend : public QObject
 public:
     explicit Backend(QObject *parent = nullptr);
 
+    // خواندن متن یک فایل از منابع (qrc) برای لایهٔ ترجمه
+    Q_INVOKABLE QString readResourceText(const QString &path) const;
+
 public slots:
     void onQmlReady(void);
     void onUpdateRequest(bool height,bool weight,bool bp,bool bg,bool hr,bool spo2

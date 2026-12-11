@@ -4,6 +4,7 @@ Item {
     id: root
 
     required property var themeManager
+    property var translator
 
     required property var heightSeries
     required property var weightSeries
@@ -60,7 +61,7 @@ Item {
 
         CButton {
             themeManager: root.themeManager
-            text: "HR"
+            text: root.translator ? root.translator.t("controls.hr") : "HR"
             width: 50
             height: 35
 
@@ -81,7 +82,7 @@ Item {
 
         CButton {
             themeManager: root.themeManager
-            text: "BG"
+            text: root.translator ? root.translator.t("controls.bg") : "BG"
             width: 50
             height: 35
 
@@ -102,7 +103,7 @@ Item {
         // ✅ دکمه جدید SpO₂
         CButton {
             themeManager: root.themeManager
-            text: "SpO₂"
+            text: root.translator ? root.translator.t("controls.spo2") : "SpO₂"
             width: 60
             height: 35
 
@@ -122,7 +123,7 @@ Item {
 
         CButton {
             themeManager: root.themeManager
-            text: "Height"
+            text: root.translator ? root.translator.t("controls.height") : "Height"
             width: 70
             height: 35
 
@@ -142,7 +143,7 @@ Item {
 
         CButton {
             themeManager: root.themeManager
-            text: "Weight"
+            text: root.translator ? root.translator.t("controls.weight") : "Weight"
             width: 70
             height: 35
 
@@ -162,7 +163,7 @@ Item {
 
         CButton {
             themeManager: root.themeManager
-            text: "BP (S)"
+            text: root.translator ? root.translator.t("controls.bpSystolic") : "BP (S)"
             width: 70
             height: 35
 
@@ -180,7 +181,7 @@ Item {
 
         CButton {
             themeManager: root.themeManager
-            text: "BP (D)"
+            text: root.translator ? root.translator.t("controls.bpDiastolic") : "BP (D)"
             width: 70
             height: 35
 
@@ -199,7 +200,7 @@ Item {
         CButton {
             id: chartUpdate
             themeManager: root.themeManager
-            text: "Update"
+            text: root.translator ? root.translator.t("controls.update") : "Update"
             width: 80
             height: 35
 

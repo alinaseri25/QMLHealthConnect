@@ -7,6 +7,7 @@ Rectangle {
     property var xAxis
     property var yAxes: []
     property var chartView
+    property var translator
     property bool tooltipEnabled: true
 
     // ✅ tooltip از بیرون تزریق می‌شود
@@ -168,12 +169,13 @@ Rectangle {
                 if (!chartView) return { found: false }
 
                 let series = [
-                    { data: chartView.heightSeries, name: "قد", unit: "cm", axis: chartView.heightAxis },
-                    { data: chartView.weightSeries, name: "وزن", unit: "kg", axis: chartView.weightAxis },
-                    { data: chartView.bpSystolicSeries, name: "فشار سیستولیک", unit: "mmHg", axis: chartView.bpAxis },
-                    { data: chartView.bpDiastolicSeries, name: "فشار دیاستولیک", unit: "mmHg", axis: chartView.bpAxis },
-                    { data: chartView.heartRateSeries, name: "ضربان قلب", unit: "bpm", axis: chartView.y5Axis },
-                    { data: chartView.bloodGlucoseSeries, name: "قند خون", unit: "mg/dL", axis: chartView.y6Axis }
+                    { data: chartView.heightSeries, name: root.translator ? root.translator.t("chart.series.height") : "Height", unit: root.translator ? root.translator.t("chart.units.height") : "cm", axis: chartView.heightAxis },
+                    { data: chartView.weightSeries, name: root.translator ? root.translator.t("chart.series.weight") : "Weight", unit: "kg", axis: chartView.weightAxis },
+                    { data: chartView.bpSystolicSeries, name: root.translator ? root.translator.t("chart.series.bpSystolic") : "Systolic", unit: "mmHg", axis: chartView.bpAxis },
+                    { data: chartView.bpDiastolicSeries, name: root.translator ? root.translator.t("chart.series.bpDiastolic") : "Diastolic", unit: "mmHg", axis: chartView.bpAxis },
+                    { data: chartView.heartRateSeries, name: root.translator ? root.translator.t("chart.series.heartRate") : "Heart Rate", unit: "bpm", axis: chartView.hrAxis },
+                    { data: chartView.bloodGlucoseSeries, name: root.translator ? root.translator.t("chart.series.bloodGlucose") : "Blood Glucose", unit: "mg/dL", axis: chartView.bgAxis },
+                    { data: chartView.oxygenSaturationSeries, name: root.translator ? root.translator.t("chart.series.oxygenSaturation") : "Oxygen Saturation", unit: "%", axis: chartView.spo2Axis }
                 ]
 
                 let closest = null

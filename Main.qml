@@ -11,6 +11,16 @@ Rectangle {
         id: appTheme
     }
 
+    // ===== Translator (i18n) =====
+    Translator {
+        id: appTranslator
+        backend: myBackend
+    }
+
+    // آینه‌سازی کل چیدمان بر اساس جهت زبان (RTL/LTR)
+    LayoutMirroring.enabled: appTranslator.isRtl
+    LayoutMirroring.childrenInherit: true
+
     color: appTheme.backgroundColor  // ✅ از instance استفاده کنید نه Singleton
 
     Behavior on color {
@@ -44,6 +54,7 @@ Rectangle {
     HealthChartView {
         id: chartView
         themeManager: appTheme
+        translator: appTranslator
 
         anchors.left: parent.left
         //anchors.right: parent.right
@@ -81,6 +92,7 @@ Rectangle {
         ]
         chartView: chartView
         tooltipEnabled: true
+        translator: appTranslator
 
         tooltip: globalTooltip
     }
@@ -125,6 +137,7 @@ Rectangle {
     ChartControlButtons {
         id: controlButtons
         themeManager: appTheme
+        translator: appTranslator
         x: 0
         y: 0
         height: 50
@@ -152,7 +165,8 @@ Rectangle {
         themeManager: appTheme
         id: togglePanelBtn
         panelExpanded: inputPanel.expanded
-        x: parent.width - (togglePanelBtn.width + 50)
+        isRtl: appTranslator.isRtl
+        x: appTranslator.isRtl ? 50 : parent.width - (togglePanelBtn.width + 50)
         y: 10
         z: 3
 
@@ -167,6 +181,7 @@ Rectangle {
     DateTimePicker {
         id: dateTimePicker
         themeManager: appTheme
+        translator: appTranslator
 
         onConfirmed: (selectedDateTime) => {
             publicSelectedDateTime = selectedDateTime
@@ -188,6 +203,7 @@ Rectangle {
     InputPanel {
         id: inputPanel
         themeManager: appTheme
+        translator: appTranslator
         anchors.right: parent.right
         anchors.top: controlButtons.bottom
         anchors.bottom: parent.bottom
@@ -280,7 +296,7 @@ Rectangle {
         id: exportBtn
         themeManager: appTheme
 
-        text: "⬇ Export"
+        text: appTranslator.t("export.button")
         width: 120
         height: 42
 
@@ -295,7 +311,7 @@ Rectangle {
         bgPressed: appTheme.accentPressed
         textColor: appTheme.primaryTextColor
 
-        tooltipText: "Export data to Excel"
+        tooltipText: appTranslator.t("export.tooltip")
         tooltipTarget: globalTooltip  // اگه tooltip سراسری داری
 
         onClicked: {
@@ -312,6 +328,19 @@ Rectangle {
     LoadingOverlay {
         id: loadingOverlay
         themeManager: appTheme
+        translator: appTranslator
+    }
+
+    // ===== انتخاب زبان (پایین-راست صفحه) =====
+    LanguageSelector {
+        id: languageSelector
+        translator: appTranslator
+        themeManager: appTheme
+        x: appTranslator.isRtl
+           ? Math.min(parent.width - width - 12, inputPanel.x + inputPanel.width + 12)
+           : Math.max(12, inputPanel.x - width - 12)
+        y: parent.height - height - 12
+        z: 6
     }
 
     // ===== دکمه تغییر تم =====
@@ -449,11 +478,11 @@ Rectangle {
 
         function onHeightWritten(success, message) {
             if (success) {
-                inputPanel.heightStatusText = "✅ قد " + message + " ثبت شد"
+                inputPanel.heightStatusText = appTranslator.tf("status.heightOk", [message])
                 inputPanel.heightStatusColor = "green"
                 startUpdate.restart()
             } else {
-                inputPanel.heightStatusText = "❌ " + message
+                inputPanel.heightStatusText = appTranslator.tf("status.error", [message])
                 inputPanel.heightStatusColor = "red"
                 loadingOverlay.hide()
             }
@@ -462,11 +491,11 @@ Rectangle {
 
         function onWeightWritten(success, message) {
             if (success) {
-                inputPanel.weightStatusText = "✅ وزن " + message + " ثبت شد"
+                inputPanel.weightStatusText = appTranslator.tf("status.weightOk", [message])
                 inputPanel.weightStatusColor = "green"
                 startUpdate.restart()
             } else {
-                inputPanel.weightStatusText = "❌ " + message
+                inputPanel.weightStatusText = appTranslator.tf("status.error", [message])
                 inputPanel.weightStatusColor = "red"
                 loadingOverlay.hide()
             }
@@ -475,11 +504,11 @@ Rectangle {
 
         function onBloodPressureWritten(success, message) {
             if (success) {
-                inputPanel.bpStatusText = "✅ فشار خون " + message + " ثبت شد"
+                inputPanel.bpStatusText = appTranslator.tf("status.bpOk", [message])
                 inputPanel.bpStatusColor = "green"
                 startUpdate.restart()
             } else {
-                inputPanel.bpStatusText = "❌ " + message
+                inputPanel.bpStatusText = appTranslator.tf("status.error", [message])
                 inputPanel.bpStatusColor = "red"
                 loadingOverlay.hide()
             }
@@ -488,11 +517,11 @@ Rectangle {
 
         function onHeartRateWritten(success, message) {
             if (success) {
-                inputPanel.heartRateStatusText = "✅ ضربان قلب " + message + " ثبت شد"
+                inputPanel.heartRateStatusText = appTranslator.tf("status.heartOk", [message])
                 inputPanel.heartRateStatusColor = "green"
                 startUpdate.restart()
             } else {
-                inputPanel.heartRateStatusText = "❌ " + message
+                inputPanel.heartRateStatusText = appTranslator.tf("status.error", [message])
                 inputPanel.heartRateStatusColor = "red"
                 loadingOverlay.hide()
             }
@@ -501,11 +530,11 @@ Rectangle {
 
         function onBloodGlucoseWritten(success, message) {
             if (success) {
-                inputPanel.bloodGlucoseStatusText = "✅ قند خون " + message + " ثبت شد"
+                inputPanel.bloodGlucoseStatusText = appTranslator.tf("status.glucoseOk", [message])
                 inputPanel.bloodGlucoseStatusColor = "green"
                 startUpdate.restart()
             } else {
-                inputPanel.bloodGlucoseStatusText = "❌ " + message
+                inputPanel.bloodGlucoseStatusText = appTranslator.tf("status.error", [message])
                 inputPanel.bloodGlucoseStatusColor = "red"
                 loadingOverlay.hide()
             }
@@ -514,11 +543,11 @@ Rectangle {
 
         function onOxygenSaturationWritten(success, message) {
             if (success) {
-                inputPanel.oxygenSaturationStatusText = "✅ اکسیژن خون " + message + " ثبت شد"
+                inputPanel.oxygenSaturationStatusText = appTranslator.tf("status.spo2Ok", [message])
                 inputPanel.oxygenSaturationStatusColor = "green"
                 startUpdate.restart()
             } else {
-                inputPanel.oxygenSaturationStatusText = "❌ " + message
+                inputPanel.oxygenSaturationStatusText = appTranslator.tf("status.error", [message])
                 inputPanel.oxygenSaturationStatusColor = "red"
                 loadingOverlay.hide()
             }
@@ -527,12 +556,12 @@ Rectangle {
 
         function onMenstruationFlowWritten(success, message) {
             if (success) {
-                inputPanel.menstruationStatusText  = "✅ " + message
+                inputPanel.menstruationStatusText  = appTranslator.tf("status.ok", [message])
                 inputPanel.menstruationStatusColor = "#2E7D32"
                 inputPanel.periodActive = true   // دوره شروع شد
                 startUpdate.restart()
             } else {
-                inputPanel.menstruationStatusText  = "❌ " + message
+                inputPanel.menstruationStatusText  = appTranslator.tf("status.error", [message])
                 inputPanel.menstruationStatusColor = "red"
             }
             menstruationStatusTimer.restart()
@@ -540,12 +569,12 @@ Rectangle {
 
         function onMenstruationPeriodWritten(success, message) {
             if (success) {
-                inputPanel.periodEndStatusText  = "✅ " + message
+                inputPanel.periodEndStatusText  = appTranslator.tf("status.ok", [message])
                 inputPanel.periodEndStatusColor = "#2E7D32"
                 inputPanel.periodActive = false  // دوره تموم شد
                 startUpdate.restart()
             } else {
-                inputPanel.periodEndStatusText  = "❌ " + message
+                inputPanel.periodEndStatusText  = appTranslator.tf("status.error", [message])
                 inputPanel.periodEndStatusColor = "red"
             }
             periodEndStatusTimer.restart()
